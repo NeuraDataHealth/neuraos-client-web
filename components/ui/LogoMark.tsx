@@ -17,7 +17,7 @@ const hexes = [
 
 type LogoMarkProps = Omit<SVGProps<SVGSVGElement>, "viewBox" | "children">;
 
-/** NeuraOS hex mark. Decorative; takes its color from `currentColor`. */
+/** Medeula hex mark. Decorative; takes its color from `currentColor`. */
 export function LogoMark(props: LogoMarkProps) {
   return (
     <svg viewBox="4 4 92 92" aria-hidden="true" focusable="false" {...props}>
