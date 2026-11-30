@@ -6,9 +6,9 @@ import { fontVariables } from "@/styles/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NeuraOS — A second opinion, always on call",
+  title: "Medeula — A second opinion, always on call",
   description:
-    "NeuraOS is a medical AI assistant for clinicians. Bring it a case — it reasons through the differential, cites the evidence, and keeps you current in your field.",
+    "Medeula is a medical AI assistant for clinicians. Bring it a case — it reasons through the differential, cites the evidence, and keeps you current in your field.",
 };
 
 export const viewport: Viewport = {

@@ -3,9 +3,9 @@ import { LaunchSoonButton } from "@/components/parts/LaunchSoonButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { launchCtas, sectionIds, webAppHref } from "@/lib/content";
+import { brandName, launchCtas, sectionIds, webAppHref } from "@/lib/content";
 
-/** Closing call to action: centred at the bottom of the screen, "Try it on web" (sign-in), store keys (launching soon), disclaimer. */
+/** Closing call to action: centred at the bottom of the screen, "Try it on web", store keys (launching soon), disclaimer. */
 export function GetTheApp() {
   return (
     <Section
@@ -32,7 +32,7 @@ export function GetTheApp() {
           </LaunchSoonButton>
         </div>
         <Text variant="caption" className="max-w-110 text-muted">
-          Clinical decision support. NeuraOS informs your judgment — it doesn&apos;t replace it.
+          Clinical decision support. {brandName} informs your judgment — it doesn&apos;t replace it.
         </Text>
       </Reveal>
     </Section>
