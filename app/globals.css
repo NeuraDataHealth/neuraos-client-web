@@ -4,7 +4,7 @@
 @source not "../design";
 
 /*
- * Design tokens. Defaults are reset so components can only use NeuraOS values.
+ * Design tokens. Defaults are reset so components can only use Medeula values.
  * Type sizes, line heights and tracking live in styles/typography.ts.
  */
 @theme {

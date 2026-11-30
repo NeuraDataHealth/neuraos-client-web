@@ -9,14 +9,14 @@ const differential = [
 ] as const;
 
 /**
- * The NeuraOS app on a phone (fixed 300×640 screen): a chest-pain case and its
+ * The Medeula app on a phone (fixed 300×640 screen): a chest-pain case and its
  * second opinion. Exposed to assistive tech as one labelled image.
  */
 export function PhoneMockup() {
   return (
     <div
       role="img"
-      aria-label="NeuraOS app: a second opinion on a chest pain case ranks NSTEMI most likely and cites the ESC guideline."
+      aria-label="Medeula app: a second opinion on a chest pain case ranks NSTEMI most likely and cites the ESC guideline."
       className="rounded-device bg-device-frame p-2.25 shadow-device"
     >
       <div className="flex h-160 w-75 flex-col overflow-hidden rounded-screen bg-ink text-device-fg">

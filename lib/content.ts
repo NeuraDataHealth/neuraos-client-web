@@ -1,6 +1,6 @@
 /** Site copy and links. Placeholder `#` targets wait on real URLs (see PROGRESS.md). */
 
-export const brandName = "NeuraOS";
+export const brandName = "Medeula";
 
 /** Section anchors: the ids sections render and the hrefs links point at. */
 export const sectionIds = {
@@ -18,18 +18,17 @@ export const navLinks = [
 ] as const;
 
 /**
- * The web app's front door: Google sign-in. Signed-in visitors go straight on to
- * /chat; first-timers then pick their role on /welcome.
+ * Production web app URL routed to by the landing page "Try" CTAs.
  */
-export const webAppHref = "/sign-in";
+export const webAppHref = "https://icy-bay-09003b400.8.azurestaticapps.net/";
 
-/** App calls to action. Web opens sign-in; the stores show a "launching soon" notice. */
+/** App calls to action. Web routes to the production app; the stores show a "launching soon" notice. */
 export const launchCtas = {
   nav: { label: "Try it" },
   hero: { label: "Try it on web" },
   closing: { label: "Try it on web" },
-  appStore: { label: "App Store", message: "NeuraOS for iOS" },
-  googlePlay: { label: "Google Play", message: "NeuraOS for Android" },
+  appStore: { label: "App Store", message: "Medeula for iOS" },
+  googlePlay: { label: "Google Play", message: "Medeula for Android" },
 } as const;
 
 /** Social profiles. Placeholders: the design links to each site's home page. */
