@@ -1,6 +1,9 @@
 /** Site copy and links. Placeholder `#` targets wait on real URLs (see PROGRESS.md). */
 
-export const brandName = "NeuraOS";
+export const brandName = "Medeula";
+
+/** Production Pluto web app URL routed to by the "Try" CTAs. */
+export const plutoUrl = "https://icy-bay-09003b400.8.azurestaticapps.net/";
 
 /** Section anchors: the ids sections render and the hrefs links point at. */
 export const sectionIds = {
@@ -17,12 +20,16 @@ export const navLinks = [
   { label: "App", href: `#${sectionIds.app}` },
 ] as const;
 
-/** App calls to action. Nothing has launched yet: each shows a "launching soon" notice. */
+/** Web calls to action: route directly to the production Pluto web app. */
+export const webCtas = {
+  nav: { label: "Try it", href: plutoUrl },
+  hero: { label: "Try it on web", href: plutoUrl },
+} as const;
+
+/** Mobile app calls to action. Not launched yet: each shows a "launching soon" notice. */
 export const launchCtas = {
-  nav: { label: "Try it", message: "NeuraOS for web" },
-  hero: { label: "Try it on web", message: "NeuraOS for web" },
-  appStore: { label: "App Store", message: "NeuraOS for iOS" },
-  googlePlay: { label: "Google Play", message: "NeuraOS for Android" },
+  appStore: { label: "App Store", message: "Medeula for iOS" },
+  googlePlay: { label: "Google Play", message: "Medeula for Android" },
 } as const;
 
 /** Social profiles. Placeholders: the design links to each site's home page. */

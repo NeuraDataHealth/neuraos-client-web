@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { showLaunchToast } from "@/lib/launchToast";
 
 type LaunchSoonButtonProps = Omit<ComponentPropsWithoutRef<typeof Button>, "onClick" | "type"> & {
-  /** Platform line shown in the notice, e.g. "NeuraOS for iOS". */
+  /** Platform line shown in the notice, e.g. "Medeula for iOS". */
   message: string;
 };
 

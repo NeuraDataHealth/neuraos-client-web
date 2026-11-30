@@ -82,6 +82,11 @@ Diffed against the previous design file; only these changed (`design/` refreshed
 - Removed: newsletter form, `subscribe` Server Action, `field` text style, `accent-field` look and their tokens.
 - Tokens: `night-key` / `night-key-end`, `shadow-key-night(-pressed)`, `shadow-toast`, `inset-shadow-badge`, `spacing-quote-y` / `-gap`, `duration-border` / `-toast-fade` / `-toast-move`. Text styles: `quote`, `attribution`, `toast`, `badge`. Look: `night-sm`.
 
+### Rebrand to Medeula + Pluto web routing (2026-11-29)
+- Rebranded site from NeuraOS to **Medeula** across metadata (`app/layout.tsx`), copy (`lib/content.ts`, `Hero.tsx`, `GetTheApp.tsx`, `PhoneMockup.tsx`, `SiteFooter.tsx`), package name, and comments.
+- Switched nav **Try it** and hero **Try it on web** CTAs from `LaunchSoonButton` to `ButtonLink` routing directly to production Pluto (`https://icy-bay-09003b400.8.azurestaticapps.net/`). Mobile store buttons (**App Store** / **Google Play**) remain `LaunchSoonButton`s ("Medeula for iOS" / "Medeula for Android").
+- Updated hero overline to reflect live web availability via Pluto alongside iOS & Android.
+
 ## Next
 
 1. Final pass: responsive / a11y / reduced-motion review across the page; tune anything you spot in the browser (wordmark `19.9cqi`, scene placement).

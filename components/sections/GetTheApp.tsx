@@ -2,7 +2,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { LaunchSoonButton } from "@/components/parts/LaunchSoonButton";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { launchCtas, sectionIds } from "@/lib/content";
+import { brandName, launchCtas, sectionIds } from "@/lib/content";
 
 /** Closing call to action: centred at the bottom of the screen, store keys (launching soon), disclaimer. */
 export function GetTheApp() {
@@ -28,7 +28,7 @@ export function GetTheApp() {
           </LaunchSoonButton>
         </div>
         <Text variant="caption" className="max-w-110 text-muted">
-          Clinical decision support. NeuraOS informs your judgment — it doesn&apos;t replace it.
+          Clinical decision support. {brandName} informs your judgment — it doesn&apos;t replace it.
         </Text>
       </Reveal>
     </Section>

@@ -1,5 +1,5 @@
 /**
- * The NeuraOS type scale. This is the only place text styles are defined;
+ * The Medeula type scale. This is the only place text styles are defined;
  * render text through <Text variant="..."> (components/ui/Text.tsx).
  *
  * - Display and heading sizes are fluid, exactly as in the design.
@@ -21,7 +21,7 @@ export const typography = {
     "font-sans font-light text-[length:clamp(1.625rem,2.6vw,2.25rem)] leading-[1.1] tracking-[-0.03em]",
   quote:
     "font-sans font-light text-[length:clamp(1.75rem,min(5.2vw,8vh),6rem)] leading-[1.02] tracking-[-0.045em]",
-  // 19.9cqi = 96% of the container for logo + gap + "NeuraOS" (Geist 600 measures 4.3em).
+  // 19.9cqi fits logo + gap + "Medeula" edge-to-edge inside the container.
   wordmark:
     "font-sans font-semibold text-[length:clamp(3rem,19.9cqi,15.625rem)] leading-[0.73] tracking-[-0.06em]",
 
