@@ -1,4 +1,5 @@
 @AGENTS.md
+@.claude/context.md
 
 # Claude Code workflow
 

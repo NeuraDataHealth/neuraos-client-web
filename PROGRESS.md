@@ -179,6 +179,10 @@ Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `d
 - Dark theme for the signed-in app only: Profile → Appearance (Light, Dark, Match device; default Match device), saved per browser (`lib/chatTheme.ts`, `useChatTheme`, `AppearanceCard`). A head script in `app/layout.tsx` sets `html[data-chat-theme]` before the first paint; `app/(app)/layout.tsx` marks the app with `data-chat-shell`, and `globals.css` swaps the colour tokens only there.
 - New fixed tokens `on-key`, `key-dark-deep` and `scrim` (white text on accent and dark keys, the dark gradient end, overlays), so those stay the same in both themes; light mode looks exactly as before.
 
+### Pluto color theme sync (2026-12-04)
+- Applied Pluto's warm-paper and forest-green color palette to `app/globals.css`, `app/layout.tsx` (`themeColor`), and `app/icon.svg` (light, dark chat theme, shadows, gradients, and 3D scene tokens via CSS variables).
+- Added concise repo context and progress snapshot in `.claude/context.md` referenced by `CLAUDE.md`.
+
 ## Next
 
 1. Code is complete for the alpha (open items in `docs/TASKS.md` "Fixed after review"). Next, by phase: connect and test against the real GCP / Firebase project (rules, `seed:config`, indexes, `set-admin`), then the SPEC.md section 16 checklists with `AI_MODE=vertex`, fixing what they turn up.

@@ -34,73 +34,73 @@
   --container-cases: 65rem;
   --container-admin: 73.75rem;
 
-  /* Base */
-  --color-ink: #0b0d12;
-  --color-paper: #ffffff;
-  --color-mist: #f5f7fa;
-  --color-haze: #eef2f8;
+  /* Base (Pluto warm-paper & forest-green palette) */
+  --color-ink: #1b312b;
+  --color-paper: #fcfcf8;
+  --color-mist: #f0f3eb;
+  --color-haze: #edf3e6;
   /* Same in both themes: text on accent, danger and dark keys; dark gradient ends; overlays */
   --color-on-key: #ffffff;
-  --color-key-dark-deep: #0b0d12;
-  --color-scrim: #0b0d12;
+  --color-key-dark-deep: #152621;
+  --color-scrim: #183527;
 
   /* Accent */
-  --color-accent: #2f6bff;
-  --color-accent-hi: #5486ff;
-  --color-accent-deep: #1f46a6;
+  --color-accent: #245c49;
+  --color-accent-hi: #4e8f74;
+  --color-accent-deep: #1b4333;
 
   /* Text greys, strongest to faintest */
-  --color-ink-soft: #3a404c;
-  --color-copy: #4a5160;
-  --color-label: #5a6170;
-  --color-muted: #6a7180;
-  --color-faint: #8a909c;
-  --color-ghost: #a3a9b5;
+  --color-ink-soft: #354d3e;
+  --color-copy: #4c5d4c;
+  --color-label: #5f7154;
+  --color-muted: #6c7a6b;
+  --color-faint: #84907f;
+  --color-ghost: #a1a99c;
 
   /* Hairlines on light surfaces */
-  --color-line: rgb(11 13 18 / 0.1);
-  --color-line-strong: rgb(11 13 18 / 0.12);
+  --color-line: rgb(34 59 53 / 0.11);
+  --color-line-strong: rgb(34 59 53 / 0.14);
 
   /* Pressable "key" surfaces */
-  --color-key-light: #ffffff;
-  --color-key-light-end: #eef1f5;
-  --color-key-light-edge: #d3d8e0;
-  --color-key-dark: #262a33;
-  --color-key-dark-end: #07080a;
-  --color-key-dark-edge: #000000;
+  --color-key-light: #fcfcf8;
+  --color-key-light-end: #eef3e8;
+  --color-key-light-edge: #d1dac8;
+  --color-key-dark: #2c473e;
+  --color-key-dark-end: #172823;
+  --color-key-dark-edge: #0d1915;
 
   /* Footer (dark sheet) */
-  --color-night-fg: #f2f1ee;
-  --color-night-link: #d5d8de;
-  --color-night-key: #1d2029;
-  --color-night-key-end: #121419;
-  --color-night-line: rgb(255 255 255 / 0.08);
-  --color-night-border: rgb(255 255 255 / 0.1);
+  --color-night-fg: #f4f6f0;
+  --color-night-link: #d5ded4;
+  --color-night-key: #243e36;
+  --color-night-key-end: #172923;
+  --color-night-line: rgb(255 255 255 / 0.09);
+  --color-night-border: rgb(255 255 255 / 0.12);
 
   /* Phone mockup */
-  --color-device-frame: #1a1d24;
-  --color-device-fg: #f2f4f7;
-  --color-device-bubble: #1d2029;
-  --color-device-card: #13161c;
-  --color-device-field: #161920;
-  --color-device-copy: #dde1e8;
+  --color-device-frame: #203630;
+  --color-device-fg: #f4f6f0;
+  --color-device-bubble: #243e36;
+  --color-device-card: #182b25;
+  --color-device-field: #1b2f29;
+  --color-device-copy: #dce4dc;
 
   /* App surfaces (chat, groups, admin) */
-  --color-field: #f2f4f7;
-  --color-callout: #f7f8fa;
-  --color-track: #e9ecf1;
-  --color-edge: #e3e7ee;
-  --color-toggle-off: #d5d9e0;
-  --color-skeleton: #eef1f5;
-  --color-panel: #fbfcfd;
-  --color-panel-end: #f1f3f7;
-  --color-table-head: #fafbfc;
-  --color-segment-end: #f4f6f9;
-  --color-placeholder: #dde1e8;
-  --color-on-dark: #f2f4f7;
-  --color-on-dark-muted: #b4bac6;
-  --color-on-dark-accent: #a9c1ff;
-  --color-silver-end: #e4e8ef;
+  --color-field: #f5f8f0;
+  --color-callout: #f6f8f1;
+  --color-track: #e6ecdf;
+  --color-edge: #dce3d3;
+  --color-toggle-off: #cfd8c6;
+  --color-skeleton: #eef3e8;
+  --color-panel: #fffefa;
+  --color-panel-end: #f0f3eb;
+  --color-table-head: #f8faf4;
+  --color-segment-end: #f2f5ed;
+  --color-placeholder: #dce3d3;
+  --color-on-dark: #f4f6f0;
+  --color-on-dark-muted: #b8c4bc;
+  --color-on-dark-accent: #9ed4b8;
+  --color-silver-end: #e2e8dc;
 
   /* Danger (remove, leave, reject) */
   --color-danger-hi: #e0584d;
@@ -170,16 +170,16 @@
   /* Key shadows: resting and pressed, per tone and size */
   --shadow-key-dark-sm:
     inset 0 1px 0 rgb(255 255 255 / 0.22), 0 3px 0 var(--color-key-dark-edge),
-    0 8px 16px -6px rgb(11 13 18 / 0.5);
+    0 8px 16px -6px rgb(27 49 43 / 0.5);
   --shadow-key-dark-sm-pressed:
     inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 var(--color-key-dark-edge),
-    0 3px 8px -4px rgb(11 13 18 / 0.5);
+    0 3px 8px -4px rgb(27 49 43 / 0.5);
   --shadow-key-dark-lg:
     inset 0 1px 0 rgb(255 255 255 / 0.22), 0 4px 0 var(--color-key-dark-edge),
-    0 14px 24px -8px rgb(11 13 18 / 0.5);
+    0 14px 24px -8px rgb(27 49 43 / 0.5);
   --shadow-key-dark-lg-pressed:
     inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 var(--color-key-dark-edge),
-    0 4px 10px -6px rgb(11 13 18 / 0.5);
+    0 4px 10px -6px rgb(27 49 43 / 0.5);
   --shadow-key-accent-md:
     inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 0 var(--color-accent-deep),
     0 12px 22px -8px var(--color-accent-deep);
@@ -195,73 +195,73 @@
     inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 var(--color-key-dark-edge);
   --shadow-key-light-md:
     inset 0 1px 0 var(--color-key-light), 0 4px 0 var(--color-key-light-edge),
-    0 12px 22px -10px rgb(11 13 18 / 0.3);
+    0 12px 22px -10px rgb(27 49 43 / 0.3);
   --shadow-key-light-md-pressed:
     inset 0 1px 0 var(--color-key-light), 0 0 0 var(--color-key-light-edge),
-    0 4px 10px -6px rgb(11 13 18 / 0.3);
+    0 4px 10px -6px rgb(27 49 43 / 0.3);
   --shadow-chip: 0 2px 0 var(--color-key-light-edge);
-  --shadow-device: 0 50px 90px -30px rgb(11 13 18 / 0.55), 0 0 0 1px rgb(11 13 18 / 0.1);
+  --shadow-device: 0 50px 90px -30px rgb(27 49 43 / 0.55), 0 0 0 1px rgb(27 49 43 / 0.1);
   --shadow-toast:
     inset 0 1px 0 var(--color-key-light), 0 4px 0 var(--color-key-light-edge),
-    0 20px 40px -14px rgb(11 13 18 / 0.4);
-  --inset-shadow-badge: inset 0 1px 2px rgb(11 13 18 / 0.08);
+    0 20px 40px -14px rgb(27 49 43 / 0.4);
+  --inset-shadow-badge: inset 0 1px 2px rgb(27 49 43 / 0.08);
 
   /* App: cards and surfaces */
   --shadow-card-sm: 0 3px 0 var(--color-edge);
-  --shadow-card: 0 3px 0 var(--color-edge), 0 14px 28px -20px rgb(11 13 18 / 0.25);
-  --shadow-card-raised: 0 3px 0 var(--color-edge), 0 16px 30px -18px rgb(11 13 18 / 0.3);
-  --shadow-card-selected: 0 3px 0 var(--color-edge), 0 12px 24px -16px rgb(47 107 255 / 0.5);
+  --shadow-card: 0 3px 0 var(--color-edge), 0 14px 28px -20px rgb(27 49 43 / 0.25);
+  --shadow-card-raised: 0 3px 0 var(--color-edge), 0 16px 30px -18px rgb(27 49 43 / 0.3);
+  --shadow-card-selected: 0 3px 0 var(--color-edge), 0 12px 24px -16px rgb(36 92 73 / 0.5);
   --shadow-row-active: 0 2px 0 var(--color-edge);
-  --shadow-composer: 0 4px 0 var(--color-edge), 0 22px 40px -20px rgb(11 13 18 / 0.3);
-  --shadow-sheet: 0 4px 0 var(--color-edge), 0 30px 60px -30px rgb(11 13 18 / 0.35);
-  --shadow-dialog: 0 4px 0 var(--color-edge), 0 40px 80px -30px rgb(11 13 18 / 0.55);
-  --shadow-drawer: -30px 0 60px -30px rgb(11 13 18 / 0.45);
-  --shadow-segment: 0 2px 0 var(--color-key-light-edge), 0 6px 12px -6px rgb(11 13 18 / 0.3);
-  --shadow-knob: 0 2px 4px rgb(11 13 18 / 0.25);
-  --shadow-bubble: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 22px -14px rgb(11 13 18 / 0.6);
+  --shadow-composer: 0 4px 0 var(--color-edge), 0 22px 40px -20px rgb(27 49 43 / 0.3);
+  --shadow-sheet: 0 4px 0 var(--color-edge), 0 30px 60px -30px rgb(27 49 43 / 0.35);
+  --shadow-dialog: 0 4px 0 var(--color-edge), 0 40px 80px -30px rgb(27 49 43 / 0.55);
+  --shadow-drawer: -30px 0 60px -30px rgb(27 49 43 / 0.45);
+  --shadow-segment: 0 2px 0 var(--color-key-light-edge), 0 6px 12px -6px rgb(27 49 43 / 0.3);
+  --shadow-knob: 0 2px 4px rgb(27 49 43 / 0.25);
+  --shadow-bubble: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 22px -14px rgb(27 49 43 / 0.6);
   --shadow-dark-card:
     inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 0 var(--color-key-dark-edge),
-    0 18px 32px -18px rgb(11 13 18 / 0.7);
-  --shadow-dark-toast: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 14px 28px -12px rgb(11 13 18 / 0.6);
+    0 18px 32px -18px rgb(27 49 43 / 0.7);
+  --shadow-dark-toast: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 14px 28px -12px rgb(27 49 43 / 0.6);
   --shadow-avatar-ring: 0 2px 0 var(--color-key-light-edge);
-  --shadow-selected-ring: 0 0 0 3px rgb(47 107 255 / 0.1);
-  --shadow-unread: 0 0 0 4px rgb(47 107 255 / 0.14);
+  --shadow-selected-ring: 0 0 0 3px rgb(36 92 73 / 0.1);
+  --shadow-unread: 0 0 0 4px rgb(36 92 73 / 0.14);
   --shadow-record-live:
-    inset 0 1px 0 var(--color-key-light), 0 4px 0 var(--color-key-light-edge), 0 0 0 6px rgb(47 107 255 / 0.14),
-    0 16px 28px -12px rgb(11 13 18 / 0.35);
+    inset 0 1px 0 var(--color-key-light), 0 4px 0 var(--color-key-light-edge), 0 0 0 6px rgb(36 92 73 / 0.14),
+    0 16px 28px -12px rgb(27 49 43 / 0.35);
 
   /* App keys: the edge stays put; the key nudges down 2px when pressed */
   --shadow-key-accent-sm: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 3px 0 var(--color-accent-deep);
   --shadow-key-accent-dialog:
     inset 0 1px 0 rgb(255 255 255 / 0.35), 0 3px 0 var(--color-accent-deep),
-    0 12px 22px -10px rgb(47 107 255 / 0.5);
+    0 12px 22px -10px rgb(36 92 73 / 0.5);
   --shadow-key-accent-xl:
     inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 0 var(--color-accent-deep),
-    0 14px 24px -10px rgb(47 107 255 / 0.55);
+    0 14px 24px -10px rgb(36 92 73 / 0.55);
   --shadow-key-light-xs: inset 0 1px 0 var(--color-key-light), 0 2px 0 var(--color-key-light-edge);
   --shadow-key-light-sm: inset 0 1px 0 var(--color-key-light), 0 3px 0 var(--color-key-light-edge);
   --shadow-key-light-icon:
     inset 0 1px 0 var(--color-key-light), 0 3px 0 var(--color-key-light-edge),
-    0 12px 22px -12px rgb(11 13 18 / 0.3);
+    0 12px 22px -12px rgb(27 49 43 / 0.3);
   --shadow-key-light-lg:
     inset 0 1px 0 var(--color-key-light), 0 4px 0 var(--color-key-light-edge),
-    0 12px 22px -12px rgb(11 13 18 / 0.3);
+    0 12px 22px -12px rgb(27 49 43 / 0.3);
   --shadow-key-danger:
     inset 0 1px 0 rgb(255 255 255 / 0.3), 0 3px 0 var(--color-danger-deep),
     0 12px 22px -10px rgb(201 58 47 / 0.5);
   --shadow-key-dark-dialog:
     inset 0 1px 0 rgb(255 255 255 / 0.14), 0 3px 0 var(--color-key-dark-edge),
-    0 12px 22px -10px rgb(11 13 18 / 0.5);
+    0 12px 22px -10px rgb(27 49 43 / 0.5);
   --shadow-key-silver: inset 0 1px 0 var(--color-key-light), 0 3px 0 var(--color-faint);
 
   /* App: inset shadows (combine with a shadow-* on the same element) */
-  --inset-shadow-field: inset 0 1px 3px rgb(11 13 18 / 0.07);
-  --inset-shadow-track: inset 0 1px 3px rgb(11 13 18 / 0.1);
-  --inset-shadow-toggle: inset 0 1px 2px rgb(11 13 18 / 0.2);
-  --inset-shadow-meter: inset 0 1px 2px rgb(11 13 18 / 0.12);
+  --inset-shadow-field: inset 0 1px 3px rgb(27 49 43 / 0.07);
+  --inset-shadow-track: inset 0 1px 3px rgb(27 49 43 / 0.1);
+  --inset-shadow-toggle: inset 0 1px 2px rgb(27 49 43 / 0.2);
+  --inset-shadow-meter: inset 0 1px 2px rgb(27 49 43 / 0.12);
   --inset-shadow-avatar-dark: inset 0 1px 0 rgb(255 255 255 / 0.2);
   --inset-shadow-avatar-accent: inset 0 1px 0 rgb(255 255 255 / 0.3);
-  --inset-shadow-avatar-light: inset 0 0 0 1px rgb(11 13 18 / 0.14);
+  --inset-shadow-avatar-light: inset 0 0 0 1px rgb(27 49 43 / 0.14);
   --inset-shadow-pii: inset 0 -1.5px 0 var(--color-pii-line);
 
   /* Easing */
@@ -335,17 +335,17 @@
 
   /* App screens: background wash, dot grid with a soft mask, accent glow */
   --gradient-app: linear-gradient(var(--color-paper), var(--color-mist));
-  --gradient-dots: radial-gradient(rgb(11 13 18 / 0.18) 1.1px, transparent 1.5px);
+  --gradient-dots: radial-gradient(rgb(34 59 53 / 0.18) 1.1px, transparent 1.5px);
   --mask-dots-high: radial-gradient(ellipse 50% 46% at 50% 30%, #000 20%, transparent 78%);
   --mask-dots-center: radial-gradient(ellipse 52% 44% at 50% 40%, #000 22%, transparent 78%);
   --gradient-glow: radial-gradient(
     circle,
-    rgb(47 107 255 / 0.1),
-    rgb(47 107 255 / 0.02) 50%,
-    rgb(47 107 255 / 0) 70%
+    rgb(36 92 73 / 0.12),
+    rgb(36 92 73 / 0.03) 50%,
+    rgb(36 92 73 / 0) 70%
   );
   --duration-row: 150ms;
-  --gradient-record-halo: radial-gradient(circle, rgb(47 107 255 / 0.2) 40%, rgb(47 107 255 / 0) 70%);
+  --gradient-record-halo: radial-gradient(circle, rgb(36 92 73 / 0.2) 40%, rgb(36 92 73 / 0) 70%);
 
   --gradient-backdrop:
     radial-gradient(ellipse 70% 55% at 50% 38%, var(--color-haze), transparent 70%),
@@ -362,45 +362,45 @@ html[data-chat-theme="dark"]:has([data-chat-shell]),
 html[data-chat-theme="dark"] [data-chat-shell] {
   color-scheme: dark;
 
-  --color-ink: #e8eaef;
-  --color-paper: #15171d;
-  --color-mist: #0f1116;
-  --color-haze: #1c2029;
+  --color-ink: #eaf0ec;
+  --color-paper: #141c19;
+  --color-mist: #0f1613;
+  --color-haze: #1b2622;
 
-  --color-accent: #3d77ff;
-  --color-accent-hi: #6a95ff;
-  --color-accent-deep: #2349b8;
+  --color-accent: #45876e;
+  --color-accent-hi: #67ad90;
+  --color-accent-deep: #245c49;
 
-  --color-ink-soft: #cdd2db;
-  --color-copy: #bcc2cc;
-  --color-label: #a9b0bc;
-  --color-muted: #9ba2ae;
-  --color-faint: #828996;
-  --color-ghost: #6b7280;
+  --color-ink-soft: #cfd9d3;
+  --color-copy: #bcc8c1;
+  --color-label: #a7b5ad;
+  --color-muted: #98a69e;
+  --color-faint: #7e8d85;
+  --color-ghost: #67756d;
 
   --color-line: rgb(255 255 255 / 0.1);
   --color-line-strong: rgb(255 255 255 / 0.14);
 
-  --color-key-light: #2b2f39;
-  --color-key-light-end: #20232b;
-  --color-key-light-edge: #0a0b0e;
-  --color-key-dark: #363c4a;
-  --color-key-dark-end: #22262f;
-  --color-key-dark-edge: #050608;
-  --color-key-dark-deep: #1d2028;
+  --color-key-light: #24332d;
+  --color-key-light-end: #1b2622;
+  --color-key-light-edge: #0a100d;
+  --color-key-dark: #2f433b;
+  --color-key-dark-end: #1d2924;
+  --color-key-dark-edge: #060a08;
+  --color-key-dark-deep: #17211d;
 
-  --color-field: #1e2129;
-  --color-callout: #1a1d24;
-  --color-track: #272b34;
-  --color-edge: #0a0b0e;
-  --color-toggle-off: #3b404c;
-  --color-skeleton: #22262e;
-  --color-panel: #1b1e25;
-  --color-panel-end: #16181e;
-  --color-table-head: #1a1d24;
-  --color-segment-end: #1d2028;
-  --color-placeholder: #2c313b;
-  --color-silver-end: #2b2f38;
+  --color-field: #1b2521;
+  --color-callout: #18211d;
+  --color-track: #23302b;
+  --color-edge: #0a100d;
+  --color-toggle-off: #35453e;
+  --color-skeleton: #1f2b26;
+  --color-panel: #19231f;
+  --color-panel-end: #141c19;
+  --color-table-head: #18211d;
+  --color-segment-end: #1b2521;
+  --color-placeholder: #293832;
+  --color-silver-end: #27352f;
 
   --color-danger-text: #ff8f85;
   --color-danger-wash: #2b1716;
@@ -420,9 +420,9 @@ html[data-chat-theme="dark"] [data-chat-shell] {
   --gradient-dots: radial-gradient(rgb(255 255 255 / 0.1) 1.1px, transparent 1.5px);
   --gradient-glow: radial-gradient(
     circle,
-    rgb(61 119 255 / 0.16),
-    rgb(61 119 255 / 0.04) 50%,
-    rgb(61 119 255 / 0) 70%
+    rgb(69 135 110 / 0.16),
+    rgb(69 135 110 / 0.04) 50%,
+    rgb(69 135 110 / 0) 70%
   );
   --gradient-backdrop:
     radial-gradient(ellipse 70% 55% at 50% 38%, var(--color-haze), transparent 70%),

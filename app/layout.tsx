@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // Browser chrome matches the page (--color-paper).
-  themeColor: "#ffffff",
+  themeColor: "#fcfcf8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
