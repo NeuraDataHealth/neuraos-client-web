@@ -53,9 +53,9 @@
   --color-ink-soft: #354d3e;
   --color-copy: #4c5d4c;
   --color-label: #5f7154;
-  --color-muted: #6c7a6b;
-  --color-faint: #84907f;
-  --color-ghost: #a1a99c;
+  --color-muted: #5a6c59;
+  --color-faint: #687665;
+  --color-ghost: #6c7869;
 
   /* Hairlines on light surfaces */
   --color-line: rgb(34 59 53 / 0.11);

@@ -21,7 +21,7 @@ export function SiteFooter() {
         className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,21.25rem),1fr))] gap-12 pt-footer-top"
       >
         <div className="flex max-w-115 flex-col gap-5">
-          <Text as="h2" variant="kicker" className="text-accent-hi">
+          <Text as="h2" variant="kicker" className="text-on-dark-accent">
             Follow the build
           </Text>
           <Text variant="subheading" className="text-pretty">
@@ -37,7 +37,7 @@ export function SiteFooter() {
                   look="night-sm"
                 >
                   {social.label}
-                  <Text as="span" variant="mono-sm" aria-hidden="true" className="text-faint">
+                  <Text as="span" variant="mono-sm" aria-hidden="true" className="text-on-dark-muted">
                     ↗
                   </Text>
                   <Text as="span" variant="button-sm" className="sr-only">
@@ -52,7 +52,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="grid grid-cols-3 gap-6">
           {footerColumns.map((column) => (
             <div key={column.title} className="flex flex-col gap-4">
-              <Text as="h2" variant="overline-sm" className="text-muted">
+              <Text as="h2" variant="overline-sm" className="text-on-dark-muted">
                 {column.title}
               </Text>
               <ul className="flex flex-col gap-4">
@@ -74,13 +74,13 @@ export function SiteFooter() {
           <Text as="blockquote" variant="quote" className="w-full text-balance">
             “{footerQuote.text}”
           </Text>
-          <Text as="figcaption" variant="attribution" className="text-faint">
+          <Text as="figcaption" variant="attribution" className="text-on-dark-muted">
             — {footerQuote.author}
           </Text>
         </figure>
       </Container>
 
-      <div className="mx-gutter-wide flex flex-wrap justify-between gap-3 border-t border-night-line py-5 text-muted">
+      <div className="mx-gutter-wide flex flex-wrap justify-between gap-3 border-t border-night-line py-5 text-on-dark-muted">
         <Text variant="mono-sm">© 2026 {brandName} · Decision support, not a diagnosis.</Text>
         <ul className="flex gap-5">
           {legalLinks.map((link) => (

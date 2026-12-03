@@ -8,8 +8,8 @@ type LinkTone = "nav" | "night" | "night-muted";
 const toneClass: Record<LinkTone, string> = {
   nav: "text-ink-soft hover:text-accent",
   // On the dark footer the brighter accent keeps hover text readable.
-  night: "text-night-link hover:text-accent-hi",
-  "night-muted": "text-muted hover:text-accent-hi",
+  night: "text-night-link hover:text-on-dark-accent",
+  "night-muted": "text-on-dark-muted hover:text-on-dark-accent",
 };
 
 type LinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
