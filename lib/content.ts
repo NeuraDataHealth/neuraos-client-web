@@ -20,7 +20,7 @@ export const navLinks = [
 /**
  * Production web app URL routed to by the landing page "Try" CTAs.
  */
-export const webAppHref = "https://icy-bay-09003b400.8.azurestaticapps.net/";
+export const webAppHref = "https://chat.medeula.com/";
 
 /** App calls to action. Web routes to the production app; the stores show a "launching soon" notice. */
 export const launchCtas = {
