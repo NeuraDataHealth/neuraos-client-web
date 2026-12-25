@@ -1,6 +1,6 @@
 # NeuraOS alpha: setup runbook
 
-Deploys from `swaindhruti/neuraos-client-web`, branch `alpha-launch`. The company repo is not involved.
+Deploys from `NeuraDataHealth/neuraos-client-web`, branch `alpha-launch`, to the App Hosting backend `neuraos-alpha` (project `neuraos`, asia-southeast1). Every push to that branch rolls out automatically; the rollout appears as the check run `App Hosting - Rollout (neuraos/asia-southeast1/neuraos-alpha)` on the commit. The `swaindhruti` fork is not the deploy source.
 Cloud commands run in **Cloud Shell** (Google Cloud console, `>_` icon), never on a laptop.
 
 ## Done
@@ -50,7 +50,7 @@ Setup per machine: README "Local setup with real Firebase". Then `bun run dev`:
 
 ## Deploy (after local testing passes)
 1. **apphosting.yaml** in the repo with all env values from `.env.local` except `GOOGLE_APPLICATION_CREDENTIALS`. Push `alpha-launch` to origin.
-2. **Firebase console → App Hosting → Create backend**: GitHub repo `swaindhruti/neuraos-client-web`, live branch `alpha-launch`, nearest region offered. Wait for the first rollout.
+2. **App Hosting backend (already created)**: `neuraos-alpha` in asia-southeast1, GitHub repo `NeuraDataHealth/neuraos-client-web`, live branch `alpha-launch`. Check it in Firebase console → App Hosting. Only create a new backend if it is missing, and use the same repo and branch.
 3. **Cloud Shell**, give the app's service account its roles:
 
    ```bash

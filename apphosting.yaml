@@ -1,4 +1,4 @@
-# Firebase App Hosting config for the alpha deploy (swaindhruti/neuraos-client-web, branch alpha-launch).
+# Firebase App Hosting config for the alpha deploy (NeuraDataHealth/neuraos-client-web, branch alpha-launch).
 # Credentials come from the App Hosting service account; never set GOOGLE_APPLICATION_CREDENTIALS here.
 runConfig:
   minInstances: 1
