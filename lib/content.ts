@@ -79,9 +79,9 @@ export const footerColumns = [
 ] as const;
 
 export const legalLinks = [
-  { label: "Privacy", href: `#${sectionIds.privacy}` },
-  { label: "Terms", href: `#${sectionIds.top}` },
-  { label: "Security", href: `#${sectionIds.top}` },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Security", href: `#${sectionIds.privacy}` },
 ] as const;
 
 /** Example personalisation settings shown as chips in the App section. */

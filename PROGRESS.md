@@ -179,11 +179,19 @@ Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `d
 - Dark theme for the signed-in app only: Profile → Appearance (Light, Dark, Match device; default Match device), saved per browser (`lib/chatTheme.ts`, `useChatTheme`, `AppearanceCard`). A head script in `app/layout.tsx` sets `html[data-chat-theme]` before the first paint; `app/(app)/layout.tsx` marks the app with `data-chat-shell`, and `globals.css` swaps the colour tokens only there.
 - New fixed tokens `on-key`, `key-dark-deep` and `scrim` (white text on accent and dark keys, the dark gradient end, overlays), so those stay the same in both themes; light mode looks exactly as before.
 
+### Legal pages (2026-12-25)
+- `app/privacy/page.tsx` and `app/terms/page.tsx` (new) share `components/sections/LegalPage.tsx`: sticky header (brand, Privacy / Terms, "Try it"), an "On this page" list (sticky column on desktop, wrapped list on phones), sections anchored with `scroll-mt-24`, `<time>` for the effective date, footer with Home / Privacy / Terms.
+- Copy follows the Pluto code, not the README: email, role and age band are stored in the user table; saved chats are scoped to their owner, with per-chat delete and Clear history; browser history holds up to 30 chats (`pluto-chats-v1`); feedback reasons come from a fixed list; analytics stores a salted hash, device, locale, time zone and question length, never question text; group-room members see each other's name, picture and messages; processors are Azure (hosting, storage, search, AI models), Google (sign-in, and medeula.com hosting on Firebase App Hosting) and web search through the AI provider.
+- Removed claims with no code behind them: iOS app, uploaded case files, "logged for security review", rate limits, "licensed clinicians", "not a medical device", and any retention period.
+- `lib/content.ts`: `legalLinks` now go to `/privacy`, `/terms`, and the privacy section for Security. `webAppHref` points at `https://chat.medeula.com/` (`7deb1fa`, pushed to `alpha-launch`).
+- Checks: `bun run lint` and `bunx tsc --noEmit` pass. Screenshots at 1280px and 390px show no horizontal overflow.
+
 ## Next
 
 1. Code is complete for the alpha (open items in `docs/TASKS.md` "Fixed after review"). Next, by phase: connect and test against the real GCP / Firebase project (rules, `seed:config`, indexes, `set-admin`), then the SPEC.md section 16 checklists with `AI_MODE=vertex`, fixing what they turn up.
 2. Dhruti: verify SPEC.md section 1 end to end, deploy per `docs/SETUP.md`, repeat the launch criteria on the live URL.
 3. Landing (still open): final responsive / a11y / reduced-motion pass.
+4. Legal pages, before Google Brand Verification: deploy them. The live `medeula.com/privacy` returns 404, and the live site runs an older Next 14.0.21 build, so check which repo and branch App Hosting builds. Verify medeula.com in Google Search Console, upload a 120×120 logo, and answer the open questions below.
 
 ## Decisions
 
@@ -231,11 +239,24 @@ Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `d
 - Reduced motion: native scroll, no reveals, logo without float/parallax. No WebGL → logo omitted (decorative).
 - Phone mockup logo is a different mark → keep `logo-white.png` via next/image.
 - Next 16: `next/image` `priority` is deprecated → `preload`; no LCP image on this page (LCP is the h1).
+- Legal operator is "Medeula" until the registered entity is confirmed. `NeuraDataHealth` is the company GitHub org, not a legal name.
+- Support contact is `support@medeula.com` (the owner confirmed it works), defined once as `legalContactEmail` in `LegalPage.tsx`.
+- Minimum age: the Terms say nothing about age (owner's decision, for now). The profile still offers an "Under 18" band.
+- Retention wording: saved chats stay until the user deletes them. No automatic deletion exists in code.
+- Terms use the in-app line "For learning, not medical decisions". The landing's "Decision support, not a diagnosis" is unchanged and still open.
 
 ## Open questions
 
 - App (assigned in docs/TASKS.md): join preview endpoint, `guardrailLabel` on AI messages, `PATCH /api/profile`, admin download URLs for documents and audio. Member rows show "Joined …" because clients can't read other users' specialty.
 
 - Real social profile URLs (`socialLinks` in `lib/content.ts`; the design uses each site's home page).
-- Clinical / Company / Terms / Security footer links still point at `#top` (no pages yet).
+- Clinical / Company footer links still point at `#top` (no pages yet). Privacy and Terms now link to their pages.
 - At launch: turn the `LaunchSoonButton`s back into store / web-app links (`launchCtas` in `lib/content.ts`).
+- Legal: registered entity and address (Google, Play and India's DPDP Act need them), plus a grievance-officer contact.
+- Legal: retention periods and the "promptly" deletion timeline for account data.
+- Legal: medical-device status. "Not a medical device" was removed until someone decides.
+- Legal: textbook excerpts and images are quoted in answers. Confirm the rights before launch.
+- Legal: counsel review of the liability cap and governing law (neither is written yet).
+- Landing claims with no code behind them: "On-device de-identification", "Every view logged", "Decision support, not a diagnosis".
+- Azure has `ENABLE_CASE_ANALYSIS` and `CASE_*` settings that no code reads. If case uploads return, the privacy policy needs updating.
+- Group rooms: the routes exist in code, but `GET /api/rooms` returns 404 in production. Confirm before describing them as live.
