@@ -1,5 +1,41 @@
 # NeuraOS site — progress
 
+## Now (27 Dec 2026): landing and legal only
+
+### Done
+- NeuraOS is the landing page at `/` plus `/privacy` and `/terms`. The app is retired; its full code is archived on `archive/neuraos-alpha-app` (`075261d`).
+- Referral capture dropped (PR #8 into `alpha-launch`). `main` equals `alpha-launch` (PR #9).
+- Landing-only cut: app routes (`app/(app)`, `admin`, `api`, `join`, `sign-in`, `welcome`), `components/` and `hooks/` and `lib/` code outside the landing's import closure, `scripts/`, Firestore and Storage rules and indexes, the Firebase and Gemini packages, and `.env.example`. The closure from `/`, `/privacy` and `/terms` is 47 files.
+- `apphosting.yaml` keeps `runConfig` only. `next.config.ts` has no rewrites. `firebase.json` is `{}`.
+- README, `docs/SETUP.md`, `docs/HANDOFF.md` and `AGENTS.md` describe the landing-only state.
+
+### Next
+1. Confirm the App Hosting rollout for the landing-only commit reads `success`. Then check `/`, `/privacy` and `/terms` on the live URL.
+2. Alpha data deletion (last): Auth users, Firestore database `neuraos`, and Storage bucket `neuraos.firebasestorage.app`. Each needs a typed confirmation. It needs a Firebase CLI login on the Mac.
+3. Consider lowering `minInstances` from 1 to 0 if cost matters.
+
+### Decisions
+- Landing and legal pages only. The app is archived, not deleted from history.
+- `alpha-launch` is the deploy branch. `main` mirrors it.
+- Alpha data is deleted last, after the landing rollout is live and checked. Project `neuraos` stays, because App Hosting runs there.
+- The `/?ref=` share card went with the app, so there is no referral tracking now.
+- The privacy and terms copy follows the Pluto code at chat.medeula.com, not the retired app.
+
+### Open questions
+- Legal: registered entity and address; grievance-officer contact; retention periods and the deletion timeline ("promptly").
+- Legal: the privacy and terms pages name a Medeula Android app. Confirm it exists before launch.
+- Legal: medical-device status; rights to textbook excerpts; counsel review of the liability cap and governing law.
+- Landing claims with no code behind them: "On-device de-identification", "Every view logged", "Decision support, not a diagnosis".
+- Store links: turn `LaunchSoonButton`s into store links at launch (`launchCtas` in `lib/content.ts`).
+- Footer links (Clinical, Company) still point at `#top`.
+- `docs/SPEC.md` and `docs/TASKS.md` describe the retired app. Keep them for history or delete them.
+
+---
+
+## History (app era, archived)
+
+The sections below are the log from before the app was retired. The app code lives on `archive/neuraos-alpha-app`.
+
 Source design: Claude Design project "NeuraOS AI app mockups" → `NeuraOS Site.dc.html`
 (saved in `design/site/`, reference only).
 

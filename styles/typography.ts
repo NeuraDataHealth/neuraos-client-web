@@ -6,7 +6,7 @@
  * - `lead` and `title` ease down 1–2px on small screens.
  * - UI text sits in fixed-height controls, so it keeps the design's size.
  * - `device-*` styles belong to the fixed-size phone mockup.
- * - App styles (chat, groups, admin) come from design/chat, design/groups and design/admin.
+ * - The retired app's styles are gone; its handoffs stay in design/chat, design/groups and design/admin for reference.
  *   Reused from above: `badge` (section labels), `body` (14px), `caption` (13px),
  *   `button-sm` (14px controls), `button` (15px controls), `mono-sm` (12px meta).
  * - `wordmark` sizes to its container: its parent needs the `@container` class.
