@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { brandName, sectionIds, webCtas } from "@/lib/content";
+import { brandName, launchCtas, sectionIds, webAppHref } from "@/lib/content";
 
 /**
  * Opening screen. Copy sits at the bottom of the viewport; the space above is
@@ -28,8 +28,8 @@ export function Hero() {
             through the differential, cites the evidence, and keeps you current in your field.
           </Text>
           <div className="flex flex-wrap gap-3 pb-1">
-            <ButtonLink href={webCtas.hero.href} look="accent-md">
-              {webCtas.hero.label}
+            <ButtonLink href={webAppHref} look="accent-md">
+              {launchCtas.hero.label}
             </ButtonLink>
             <ButtonLink href={`#${sectionIds.cores}`} look="light-md">
               See how it thinks
@@ -40,7 +40,7 @@ export function Hero() {
 
       <div className="mt-11 flex flex-wrap justify-between gap-x-4 gap-y-2 text-muted">
         <Text as="span" variant="overline">
-          For clinicians — Web via Pluto · iOS &amp; Android
+          For clinicians — Web, iOS &amp; Android
         </Text>
         <Text as="span" variant="overline">
           Scroll <span aria-hidden="true">↓</span> · Hover the cores

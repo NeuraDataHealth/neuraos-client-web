@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Link } from "@/components/ui/Link";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { Text } from "@/components/ui/Text";
-import { brandName, navLinks, sectionIds, webCtas } from "@/lib/content";
+import { brandName, launchCtas, navLinks, sectionIds, webAppHref } from "@/lib/content";
 
 /**
  * Fixed top bar: brand, section anchors (from `sm` up) and the app CTA.
@@ -35,8 +35,8 @@ export function SiteNav() {
             </li>
           ))}
         </ul>
-        <ButtonLink href={webCtas.nav.href} look="dark-sm" data-nav-item>
-          {webCtas.nav.label}
+        <ButtonLink href={webAppHref} look="dark-sm" data-nav-item>
+          {launchCtas.nav.label}
         </ButtonLink>
       </nav>
     </Container>
