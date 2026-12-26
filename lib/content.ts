@@ -2,9 +2,6 @@
 
 export const brandName = "Medeula";
 
-/** Production Pluto web app URL routed to by the "Try" CTAs. */
-export const plutoUrl = "https://icy-bay-09003b400.8.azurestaticapps.net/";
-
 /** Section anchors: the ids sections render and the hrefs links point at. */
 export const sectionIds = {
   top: "top",
@@ -20,14 +17,16 @@ export const navLinks = [
   { label: "App", href: `#${sectionIds.app}` },
 ] as const;
 
-/** Web calls to action: route directly to the production Pluto web app. */
-export const webCtas = {
-  nav: { label: "Try it", href: plutoUrl },
-  hero: { label: "Try it on web", href: plutoUrl },
-} as const;
+/**
+ * Production web app URL routed to by the landing page "Try" CTAs.
+ */
+export const webAppHref = "https://chat.medeula.com/";
 
-/** Mobile app calls to action. Not launched yet: each shows a "launching soon" notice. */
+/** App calls to action. Web routes to the production app; the stores show a "launching soon" notice. */
 export const launchCtas = {
+  nav: { label: "Try it" },
+  hero: { label: "Try it on web" },
+  closing: { label: "Try it on web" },
   appStore: { label: "App Store", message: "Medeula for iOS" },
   googlePlay: { label: "Google Play", message: "Medeula for Android" },
 } as const;
@@ -80,9 +79,9 @@ export const footerColumns = [
 ] as const;
 
 export const legalLinks = [
-  { label: "Privacy", href: `#${sectionIds.privacy}` },
-  { label: "Terms", href: `#${sectionIds.top}` },
-  { label: "Security", href: `#${sectionIds.top}` },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Security", href: `#${sectionIds.privacy}` },
 ] as const;
 
 /** Example personalisation settings shown as chips in the App section. */

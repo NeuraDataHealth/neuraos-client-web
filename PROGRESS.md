@@ -1,12 +1,12 @@
 # NeuraOS site — progress
 
 Source design: Claude Design project "NeuraOS AI app mockups" → `NeuraOS Site.dc.html`
-(saved in `design/`, reference only).
+(saved in `design/site/`, reference only).
 
 ## Done
 
 ### Phase 1 — Foundation (2026-10-03)
-- `design/` bundle saved (site HTML, support.js, logos, logo-contours.json); excluded from ESLint, tsconfig and Tailwind scanning (`@source not`).
+- `design/site/` bundle saved (site HTML, support.js, logos, logo-contours.json); excluded from ESLint, tsconfig and Tailwind scanning (`@source not`).
 - `app/globals.css`: all design tokens (colors, weights, spacing/gutters, radii, key-press shadows, easing, durations, backdrop gradient). Tailwind default colors, text sizes, leading, tracking, radii, shadows and easings are reset so only NeuraOS tokens exist. Base: selection, focus-visible ring, reduced-motion.
 - `styles/fonts.ts`: Geist + Geist Mono (next/font/google, variable fonts, CSS variables).
 - `styles/typography.ts`: full type scale (display, headings, lead, UI, mono, device-*).
@@ -74,7 +74,7 @@ Source design: Claude Design project "NeuraOS AI app mockups" → `NeuraOS Site.
 - Packages: `three`, `@types/three` (dev).
 
 ### Design update 1 — launch-soon notice + footer (2026-10-04)
-Diffed against the previous design file; only these changed (`design/` refreshed).
+Diffed against the previous design file; only these changed (`design/site/` refreshed).
 - CTAs are now buttons that show a "launching soon" notice instead of linking to #get: nav **Try it** and hero **Try it on web** → "NeuraOS for web"; **App Store** → "NeuraOS for iOS"; **Google Play** → "NeuraOS for Android". Same key looks as before.
 - `components/parts/LaunchToast.tsx` (client, in layout) + `lib/launchToast.ts` (tiny external store): hand-built pill matching the design — bottom-centre, 28px up, logo + message + "Launching soon" tag; fades in 350ms / rises 16px over 450ms; hides after 2.6s; a new click replaces the message and restarts the timer. The pill is `aria-hidden`; a separate `role="status"` region announces "<message>. Launching soon." (re-announces repeats). Capped at viewport − 32px, message truncates on tiny phones.
 - `components/parts/LaunchSoonButton.tsx` (client leaf): `Button` + `showLaunchToast`.
@@ -82,22 +82,139 @@ Diffed against the previous design file; only these changed (`design/` refreshed
 - Removed: newsletter form, `subscribe` Server Action, `field` text style, `accent-field` look and their tokens.
 - Tokens: `night-key` / `night-key-end`, `shadow-key-night(-pressed)`, `shadow-toast`, `inset-shadow-badge`, `spacing-quote-y` / `-gap`, `duration-border` / `-toast-fade` / `-toast-move`. Text styles: `quote`, `attribution`, `toast`, `badge`. Look: `night-sm`.
 
-### Rebrand to Medeula + Pluto web routing (2026-11-29)
-- Rebranded site from NeuraOS to **Medeula** across metadata (`app/layout.tsx`), copy (`lib/content.ts`, `Hero.tsx`, `GetTheApp.tsx`, `PhoneMockup.tsx`, `SiteFooter.tsx`), package name, and comments.
-- Switched nav **Try it** and hero **Try it on web** CTAs from `LaunchSoonButton` to `ButtonLink` routing directly to production Pluto (`https://icy-bay-09003b400.8.azurestaticapps.net/`). Mobile store buttons (**App Store** / **Google Play**) remain `LaunchSoonButton`s ("Medeula for iOS" / "Medeula for Android").
-- Updated hero overline to reflect live web availability via Pluto alongside iOS & Android.
+### alpha-launch setup (2026-10-24)
+- Branch `alpha-launch` from `upstream/main` for the MVP (spec: `docs/SPEC.md`, tasks: `docs/TASKS.md`, team rules: AGENTS.md "Team").
+- Landing page moved to `app/(marketing)/` with its own layout (backdrop, Lenis, scroll effects, toast); root layout keeps html/body/fonts/skip link. Placeholder pages under `app/(app)/` and `app/admin/`.
+- `lib/types.ts`, `lib/limits.ts`, `lib/contracts/*` (zod, every SPEC route), `lib/api/client.ts` (typed helpers + `ApiError`), `lib/firebase/{client,admin}.ts`, `lib/server/ai/*` (Vertex: guardrail, streaming answer, extraction, file selector, transcription, PII).
+- `firestore.rules` (member / own-doc / admin-claim reads, no client writes), `storage.rules` (deny all), `.env.example`, `typecheck` script.
+- Packages: `firebase`, `firebase-admin`, `@google/genai`, `zod`.
+
+### Shared auth, app shell and fork workflow (2026-10-24)
+- `components/AuthProvider.tsx` + `hooks/useAuth.ts` (user, loading, signInWithGoogle, signOut, getIdToken); `lib/firebase/client.ts` `currentIdToken()` is the single token source for the provider and `lib/api`.
+- `components/RequireAuth.tsx` guards `(app)` and `admin` layouts (redirect to `/sign-in?next=`); `(app)` layout is a two-column shell with `ChatSidebar` (token `--spacing-sidebar`); `app/sign-in/layout.tsx` provides auth to Ashish's page.
+- Placeholders: `ChatSidebar` (Dibyanshu), `UserCard` + `GoogleSignInButton` + sign-in page (Ashish).
+- AGENTS.md "Team": fork + PR workflow, ownership updates. README "Team setup". TASKS updated.
+
+### Re-split and shared route helper (2026-10-25)
+- New split: Dhruti = all UI from the design handoffs + integration; Dibyanshu = chat backend + hooks; Ashish = account/admin backend + hooks (AGENTS.md "Team", docs/TASKS.md rewritten).
+- Landing bundle moved to `design/site/`; `design/chat`, `design/groups`, `design/admin` to come (all under the existing `design/` exclusions).
+- `lib/server/http/route.ts`: `route(path, { access, body, query, response, handler })` with typed params from the route literal; verifies ID token, App Check (monitor-only, logged), admin claim; zod body/query; response checked against its contract; `ApiError` → `{ error }`; one JSON log line (requestId, uid, route, method, status, latencyMs, appCheck, allowed metric fields only). `lib/server/http/errors.ts`: server `ApiError` with default messages. `app/api/health` uses it.
+
+### U1 — App design system (2026-10-25)
+Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `design/chat/` (Web App), `design/groups/` (Join, plus `logo-contours.json` for its 3D logo) and `design/admin/` (Admin).
+- `app/globals.css` (additive): app surfaces, danger and amber palettes, PII highlight, card / composer / dialog / drawer / segment / toggle shadows, app key shadows, inset shadows, radii (check, tile, callout, panel, panel-lg, icon-tile, dialog), sidebar widths (280 / 256px), content widths (`max-w-reading|form|page|cases|admin|dialog|card`), `app:` breakpoint at 900px (sidebar overlay below), dot-grid / mask / glow gradients, `animate-spin`. `--spacing-sidebar` 18rem → 17.5rem (app shell only).
+- `styles/typography.ts` (additive): app headings (greeting, title, status, stat, profile, dialog, empty, brand, top bar), message / editor / reading / input text, UI label sizes, mono pill / table head / field label / key label / count / meta / link, avatar initials.
+- `components/ui/keyStyles.ts`: 14 `app-*` key looks (accent sm–xl, light xs–lg, danger, dark, danger outline / ghost, silver and night-ghost for dark cards). Landing looks unchanged.
+- New primitives: Icon (+ `icons.ts`, the design's paths), IconButton, Avatar (+ `avatarTone.ts`: same name hash and initials as the design), AvatarStack, StatusPill, StatusChange, Panel, SectionLabel, KeyValueList, Timeline, Notice, IconTile, EmptyState, Skeleton, Meter, Spinner, TextInput, SearchField, TextArea, Select, FieldRow, FieldSelectRow, Toggle, Checkbox, RadioCard, SegmentedControl, Dialog, Drawer, Toast (+ `toastStore.ts`), AppBrand, DotField, Glow.
+- `lib/fixtures/`: users, chats (solo + full 3-member group), messages (every state: done, streaming, error, declined, emergency, system; mentions, replies, citations), files (ready / processing / failed), the doctor's application, contributions and usage, admin lists in contract shapes, config and spend. Fictional only.
+- Verified: every class in `components/ui` compiles to CSS (Tailwind 4.3 scratch build).
+
+### U2 — Chat panel, static (2026-10-25)
+- Shell: `app/(app)/layout.tsx` = SidebarProvider (docked ≥ 900px, overlay with scrim below; Esc / tap outside / navigation closes it) + AppSidebar + page + Toast. `components/app/`: SidebarProvider, sidebarContext (`useSidebar`), AppSidebar, SidebarToggle, TopBar.
+- Sidebar (`components/chat/ChatSidebar`): brand, search (filters titles), new-chat key, the open chat's files as "Case files", chats grouped Today / Yesterday / Earlier (group icon, raised active row), `UserCard` → /profile.
+- `/chat`: home with the black 3D hex logo (`lib/scene/badge.ts` + `components/scene/HexBadge*`, reusing the landing geometry with a new `GLOSS` finish; still frame with reduced motion), local-time greeting, composer.
+- `/chat/[chatId]`: ChatScreen (top bar with "Make group" or members + "Invite"), MessageList (opens at the latest message, follows while near the bottom, `role="log"`), rows for system / peer / own / AI.
+- States built where the design had none: AI error and stale streaming (> 45 s) with Retry, declined (grey callout), emergency (red callout + tap-to-call 108 / 112), "Thinking…" before the first token, blinking cursor, cited-file chips, thumbs up / down (+ reason dialog), Reply action with quote in bubble and strip above the composer, mention highlighting.
+- Composer: auto-growing textarea (`field-sizing`), Enter sends / Shift+Enter newline, counter near 4,000, attach with type / size / per-chat limit checks, pending file chips (uploading → reading → ready, removable), @mention combobox (AI + members, arrows / Enter / Tab / Esc), send disabled with a spinner while your AI reply runs.
+- Static stand-ins (replaced at integration): `usePendingUploads`, `localMessage.ts`, pages reading `lib/fixtures`. Dev-only `NEXT_PUBLIC_UI_PREVIEW=true` skips sign-in so fixture pages render before `.env.local` is filled.
+- Shared changes: `Text` accepts `ref` (React 19); `buildLogo(accent, finish)` (landing passes nothing, unchanged); tokens `--container-home`, `--radius-tail`, `--radius-composer`, `--animate-blink`; text variant `card-title`.
+
+### U3 — Groups, static (2026-10-25)
+- `components/groups/`: MakeGroupDialog (share-history toggle, files-to-share checklist with count, patient-identifier notice; Create opens Invite), InviteDialog (members line, copyable link with "Copied", full note, owner rotate / revoke, link-off card with Turn on, "Preview join page"), MembersDialog (rows with Owner / Member pill and "Joined …", owner Remove → red confirm, member Leave → confirm with "Also delete the files I shared"), GroupDialogs (wires all three to a chat; static local changes + toasts + system messages).
+- A chat shows as a group once it has other members or an invite token (`isGroupChat`), so a converted chat waiting for its first joiner is already a group.
+- `/join/[token]` moved out of the `(app)` shell to `app/join/` (own layout: auth, no redirect), as designed: 3D logo, invite card, states signed out (Google key), ready (account row + Switch + Join), full, dead link, already a member / joined (Open chat). UI preview: `?state=` forces a state.
+- Fixtures: second group `chat_ward4` (2 of 3, link on) for the ready state; `previewJoiner` (Dr. Neha Joshi) opens links. `/join/tok_4b8d…` → ready, `/join/tok_9f2c…` → full, anything else → dead link.
+- `uiPreview` moved to `lib/firebase/preview.ts` (usable on the server). New: `GoogleMark` (brand colours as tokens), `--radius-sheet-sm`. AGENTS.md: `app/join/**` added to Dhruti.
+- Member rows show "Joined …" instead of the design's specialty: clients can't read other users' profiles (rules).
+
+### U4 — Account pages, static (2026-10-25)
+- Train mode = `/contribute/*`: sidebar switches to the design's train view (Train badge, New case study, Drafts / In review / Reviewed with counts, Continue a draft) via `SidebarBody`; `?tab=` read under Suspense.
+- `/profile` (design "Account"): 76px avatar, name, email, app mode switch (→ /chat or /contribute), Your details (name, specialty, read-only email; Save in the top bar when dirty, static), Referrals on the design's dark card (link + Copy, signed up / got an answer), Verification card → /verify.
+- `/verify` (no design): apply form validated with the API's zod schema (details, two upload tiles, consent, error list), status views (pending timeline, needs info with reviewer note + Update, approved with Start contributing, rejected). Preview `?state=none|pending|needs_info|rejected`.
+- `/contribute`: tabs + case cards (design), gates for unverified / paused (preview `?state=unverified|paused`). `/contribute/new` and drafts / needs-changes in `ContributionEditor`: title + specialty, Write it (WritePanel with word count and save state) or Talk it through (RecordKey, timer to 10 min, Transcribing…, editable transcript, Record again), Save draft, Submit → CheckingScreen (3D logo; the design's "Structuring") → PiiDialog (flags with excerpts: Edit text / Submit anyway). Submitted / approved / rejected open in `ContributionView` with highlighted PII flags and the reviewer note.
+- `/sign-in` (no design, styled like join): terms checkbox, Continue with Google (real sign-in; simulated in UI preview), referral welcome when the cookie is set, back to `?next=`. The marketing layout no longer captures `?ref=` (see Decisions). Placeholder GoogleSignInButton removed.
+- Static stand-ins: `staticPiiCheck` (names / phones / ID numbers), sample transcript, local save / submit.
+- Tokens: `--radius-stop`, `--shadow-record-live`, `--gradient-record-halo`.
+
+### U5 — Admin panel, static (2026-10-25)
+- Shell (`app/admin/layout.tsx`): AdminGate (admin claim via `AuthProvider.isAdmin`, design's access-denied screen; preview `?denied=1`), 256px AdminSidebar (Admin pill, sections with icons and review counts, Back to NeuraOS, admin card), overlay below 900px. `TopBar` gained `backHref`.
+- `/admin`: stat cards (pending applications, contributions to review with PII count, users, verified doctors), dark AI-spend card with meter, recent activity from the audit log.
+- `/admin/applications`, `/admin/contributions`, `/admin/users`, `/admin/audit`: `DataTable` (mono header, rows open via a stretched link or button, skeleton rows, empty states, footer count, sideways scroll on phones) + `TableToolbar` (status tabs with counts, search, specialty filter). Users open the design's drawer (facts, Can contribute switch, application history, contributions, referrals); `?user=` opens it directly.
+- Review pages: application (header, applicant details, mock certificate / ID previews with zoom and a full-screen viewer) and contribution (header with code, type, PII flag, status; voice player with seeded waveform and seek; text with PII highlights; contributor card). Right column: DecisionPanel (radio cards, note required unless approving, action key coloured by decision, confirm dialog) or DecidedPanel, plus history.
+- `/admin/settings`: feature switches, daily cap (validated with the config schema), today's spend meter (amber ≥ 80 %, red at cap); Save in the top bar.
+- Shared: key looks `app-danger-lg`, `app-dark-lg`; text variants `stat-label`, `doc-*` (mock document previews).
+
+### Real data for account and admin (2026-10-28)
+- Firebase project `neuraos` connected (named database, `apphosting.yaml`, `docs/SETUP.md`, `check:setup` / `seed:config` / `set-admin`). Ashish's account and admin routes merged.
+- P1: landing "Try it" opens `/chat` (→ Google sign-in); `AuthProvider` runs `POST /api/onboarding` once per page load; Sign out on profile and in the admin sidebar. Fixture timestamps (functions) can't cross into Client Components, so pages read data in client `*Container.tsx` files.
+- P2 (A1): `hooks/firestore/{useDocument,useCollection}`, `hooks/account/*`, `hooks/admin/*` (lists load every status via the API; a decision refetches all admin lists).
+- P3: profile save, verification uploads + submit, case-study drafts, voice recording → upload → transcription, submit through the server PII check (`useCaseStudyDraft`). Static PII check and sample transcript removed.
+- P4: admin overview, queues, reviews (signed document / audio links in `SignedDocument` and `VoicePlayer`), decisions, users, settings, audit log. Mock certificate / ID previews and admin fixtures removed.
+
+### Review fixes and Markdown answers (2026-11-05)
+- Pulled PRs #2 (Ashish: chat backend, hooks, integration) and #3 (Dibyanshu: uploads, groups, admin spend and canContribute). Lint and typecheck clean.
+- Phase A (`13e66e4`): real Gemini prices (`lib/server/ai/pricing.ts`), spend from every AI call (`lib/server/spend.ts`), IST day key (now `lib/day.ts`), guardrail fails closed, retry re-runs it, transactional limits, chat service split into context / quota / reply.
+- Phase B (`171e32a`): upload quota reserved in a transaction, server-only `pendingFiles`, attachments sent and checked, uploads on the new-chat screen, live sidebar case files.
+- Phase C (`2dd2f3e`): descriptive answer format in the system prompt; `AiMarkdown` renders GFM through new `message-ai-heading` / `message-ai-subheading` variants. Packages: `react-markdown`, `remark-gfm`.
+- Checked without running the app: Bun scripts for pricing and the IST date, and a server render of `AiMarkdown` (tables, lists, partial streams; `<script>`, raw HTML, images and `javascript:` links dropped).
+
+### Launch-test limits and onboarding (2026-11-06)
+- Phase A (`940c060`): all limits in `lib/limits.ts` enforced in transactions (uploads per chat / per day / bytes, solo and group caps with replace-oldest after a confirm, joins, invite expiry, per-user AI spend, group replies, retries, answer length); Vertex backoff; 30-day file retention (TTL + Storage lifecycle).
+- Phase B (`02fbd50`): `.docx` and WEBP uploads, signature check, PDF pages and password check. Packages: `mammoth`, `pdf-lib`.
+- Follow-up: daily upload allowance shown in the composer (`useUploadAllowance`, IST day key now in shared `lib/day.ts`); owners delete a chat or group (`DeleteChatButton`, `DELETE /api/chats/:id`, new `trash` icon).
+- Phase C (`f0d9fc2`): `/welcome` role step and gate, profile role fields, admin role column, role-aware prompt line. Department list moved to `lib/profession.ts` and extended.
+
+### Admin spend, audit log and user usage (2026-11-08)
+- Spend refetches every minute (`useSpend`), shared status line `spendStatus()`; settings saved with merge, audit note lists only changes; audit log "Load older entries" (`useAuditLogs` pages); user drawer "Today's usage" (`UserUsagePanel`, `useUserUsage`, `GET /api/admin/users/:id/usage`).
+- Fixed duplicate React keys when two members share a name (`AvatarStack`, admin documents); fixed a garbled "Loading…" in admin settings.
+- Firestore rules: reading a missing chat, application or contribution by id is allowed, so deleted chats show "not found".
+
+### Answer styles and small fixes (2026-11-08)
+- Answer style on the profile (`AnswerStyleCard`, saves on pick): concise (default), detailed, exam notes. `users.answerStyle` from the fixed list in `lib/answerStyle.ts`; `prompt.ts` adds the matching fixed format block plus shared Indian-context rules to every answer. New users get `concise`; older docs fall back to it.
+- Chat tab title shows the open chat's title (`ChatScreenContainer`).
+- Docs: SPEC sections 5, 6, 7, 10 and 16, TASKS, SETUP. Raw images to Gemini left as is until the Firebase setup.
+
+### Account picker and dark theme (2026-11-20)
+- Google sign-in always shows the account picker (`prompt: select_account` in `AuthProvider`).
+- Dark theme for the signed-in app only: Profile → Appearance (Light, Dark, Match device; default Match device), saved per browser (`lib/chatTheme.ts`, `useChatTheme`, `AppearanceCard`). A head script in `app/layout.tsx` sets `html[data-chat-theme]` before the first paint; `app/(app)/layout.tsx` marks the app with `data-chat-shell`, and `globals.css` swaps the colour tokens only there.
+- New fixed tokens `on-key`, `key-dark-deep` and `scrim` (white text on accent and dark keys, the dark gradient end, overlays), so those stay the same in both themes; light mode looks exactly as before.
+
+### Legal pages (2026-12-25)
+- `app/privacy/page.tsx` and `app/terms/page.tsx` (new) share `components/sections/LegalPage.tsx`: sticky header (brand, Privacy / Terms, "Try it"), an "On this page" list (sticky column on desktop, wrapped list on phones), sections anchored with `scroll-mt-24`, `<time>` for the effective date, footer with Home / Privacy / Terms.
+- Copy follows the Pluto code, not the README: email, role and age band are stored in the user table; saved chats are scoped to their owner, with per-chat delete and Clear history; browser history holds up to 30 chats (`pluto-chats-v1`); feedback reasons come from a fixed list; analytics stores a salted hash, device, locale, time zone and question length, never question text; group-room members see each other's name, picture and messages; processors are Azure (hosting, storage, search, AI models), Google (sign-in, and medeula.com hosting on Firebase App Hosting) and web search through the AI provider.
+- Removed claims with no code behind them: iOS app, uploaded case files, "logged for security review", rate limits, "licensed clinicians", "not a medical device", and any retention period.
+- `lib/content.ts`: `legalLinks` now go to `/privacy`, `/terms`, and the privacy section for Security. `webAppHref` points at `https://chat.medeula.com/` (`7deb1fa`, pushed to `alpha-launch`).
+- Checks: `bun run lint` and `bunx tsc --noEmit` pass. Screenshots at 1280px and 390px show no horizontal overflow.
 
 ## Next
 
-1. Final pass: responsive / a11y / reduced-motion review across the page; tune anything you spot in the browser (wordmark `19.9cqi`, scene placement).
-3. Global motion: Lenis smooth scroll + anchor scrolling, scroll progress bar, nav fade / footer sheet near the footer.
-4. 3D logo scene (three.js), loaded client-only after first paint.
+1. Code is complete for the alpha (open items in `docs/TASKS.md` "Fixed after review"). Next, by phase: connect and test against the real GCP / Firebase project (rules, `seed:config`, indexes, `set-admin`), then the SPEC.md section 16 checklists with `AI_MODE=vertex`, fixing what they turn up.
+2. Dhruti: verify SPEC.md section 1 end to end, deploy per `docs/SETUP.md`, repeat the launch criteria on the live URL.
+3. Landing (still open): final responsive / a11y / reduced-motion pass.
+4. Legal pages: live at `medeula.com/privacy` and `/terms` (checked 27 Dec 2026). Still open before Google Brand Verification: verify medeula.com in Google Search Console, upload a 120×120 logo, and answer the open questions below.
 
 ## Decisions
 
+- Referral capture dropped: the marketing layout no longer stores `?ref=` (`ReferralCapture` and `saveReferralCode` removed). The sign-in welcome, onboarding referral counts, profile referral card and admin referral counts stay until the alpha app is retired. The card's `/?ref=` link no longer records referrals.
+- Limits for the launch test are sized to the $15/day cap (about 700 replies, 100–150 active testers a day); change them in `lib/limits.ts`.
+- Caps never delete silently: at 30 solo chats or 10 owned groups the client asks first, and only chats the user owns are deleted. Joined groups are refused at 15.
+- "Group" is `chats.isGroup` (set by convert); older chats fall back to more than one member or an invite (`lib/chats.ts`).
+- Group AI replies are counted when the slot is taken (declines included); user replies are counted only when an answer finishes.
+- Word files: text via `mammoth`, the model only writes the summary. PDF checks use `pdf-lib` (stable, last release 2021; replace if it causes trouble).
+- The role step uses radio cards for the role and the profile's select rows for department and year; roles and departments are fixed lists because they reach the system prompt.
+- Answer style is a per-user profile setting (not per chat), saved as soon as it is picked; concise is the default because most questions are quick lookups. It is not asked at `/welcome`, to keep onboarding to one step.
+- Spend is polled every minute instead of a live listener: spend shards are server-only (rules) and a minute is fresh enough for a $15/day cap.
+- "Load older entries" refetches all loaded audit pages together, so a refresh never leaves gaps (alpha volumes are small).
+- The chat tab title is set with `document.title` in the client container, since the server can't read chats; the page's static metadata title shows until the chat loads.
+
+- AI answers are Markdown rendered with `react-markdown` + `remark-gfm`, mapped to `<Text>` variants (no prose plugin, no raw HTML). Single line breaks follow Markdown rules (no `remark-breaks`); the prompt asks for real Markdown.
+- The streaming cursor sits on its own line under the Markdown (it can't sit inside the last rendered block).
+- New-chat uploads create the chat on the first attachment, titled from the file name; a chat abandoned after attaching stays in the list.
+- Guardrail: the AI message is created (streaming, "Thinking…") before the guardrail runs, so a guardrail failure has a message to show Retry on.
+
 - Motion stack approved by the user: **Lenis** (smooth scroll) and **GSAP** (e.g. ScrollTrigger) may be used where they improve performance or feel, without breaking anything. Install them in the phase that needs them.
 - Design-tool props fixed to their defaults: accent #2F6BFF, logo finish Chrome, motion 2, particles on.
-- Git: one conventional commit per phase on `feat/landing-page` (main is the default branch); never push unless asked.
+- Git: one conventional commit per phase. During the alpha sprint Dhruti's work lands on `alpha-launch`; the fork keeps only main, feat/initial-site and alpha-launch. Never push unless asked.
 - No max-width container: full-bleed with fluid gutters, as designed.
 - Nav below 640px (`sm`): section links hidden, brand + CTA kept (the full row needs ~460px; the design has no mobile nav).
 - Buttons are `look`s (tone + size pairs from the design), not a free tone × size matrix, so every look has its exact shadow. A `<button>` version comes with the footer form.
@@ -111,9 +228,10 @@ Diffed against the previous design file; only these changed (`design/` refreshed
 - GSAP not used so far: every scroll effect is a few style writes per frame from one listener, and Lenis covers smoothing and anchors. Adding GSAP + ScrollTrigger (~35KB gz) would buy nothing here; reconsider if a timeline-heavy effect comes up.
 - Progress bar, nav fade and footer sheet share one component/listener instead of three (plan had NavFade / FooterSheet / ScrollProgress) — same behaviour, one scroll handler.
 - 3D scene vs design: smoothing is frame-rate independent (design's per-frame lerps ran 2× faster on 120Hz screens); rendering pauses while the footer covers the viewport; half the particles below 640px; canvas fades in over 1s; accent and dust tint come from the CSS tokens. Dropped the design's unused intro, halo and outline lines. Reduced motion: no float, drift, parallax or running light (poses still follow scroll). No WebGL: nothing mounts.
-- In-page and store links are plain `<a>` (no routes to prefetch); switch to `next/link` if internal pages appear.
+- `ButtonLink` uses `next/link` for app routes (the "Try it" keys → `/sign-in`) and a plain `<a>` for in-page anchors and other sites.
+- Landing "Try it" (nav), "Try it on web" (hero) and a new "Try it on web" key in the closing section open `/sign-in`; signed-in visitors continue to `/chat`, first-timers then get `/welcome`. The store keys stay "launching soon" (App Store moved to the dark look beside the web key).
 - Type: display/headings fluid as designed; `lead`/`title` ease down on phones; UI text fixed; phone mockup text fixed (device illustration). All sizes in rem.
-- Light theme only (design has no dark mode).
+- Landing, sign-in, join and admin are light only. The signed-in app has a dark theme (not in the design): same tokens with dark values, text contrast at least 4.5:1 on the page (ink 14.9, muted 7, accent 4.5). Saved per browser, not on the user doc, so it applies before sign-in finishes.
 - No `tailwind-merge`: it would confuse custom color vs size classes (`text-ink` vs `text-[length:…]`). Use `clsx`.
 - 3D scene only needs the 6 hex centres from `logo-contours.json` → inline constant; the design's unused intro/halo/outline code is dropped.
 - Footer wordmark sized with container query units (`20.5cqi`) instead of JS measuring — tune visually.
@@ -122,9 +240,24 @@ Diffed against the previous design file; only these changed (`design/` refreshed
 - Reduced motion: native scroll, no reveals, logo without float/parallax. No WebGL → logo omitted (decorative).
 - Phone mockup logo is a different mark → keep `logo-white.png` via next/image.
 - Next 16: `next/image` `priority` is deprecated → `preload`; no LCP image on this page (LCP is the h1).
+- Legal operator is "Medeula" until the registered entity is confirmed. `NeuraDataHealth` is the company GitHub org, not a legal name.
+- Support contact is `support@medeula.com` (the owner confirmed it works), defined once as `legalContactEmail` in `LegalPage.tsx`.
+- Minimum age: the Terms say nothing about age (owner's decision, for now). The profile still offers an "Under 18" band.
+- Retention wording: saved chats stay until the user deletes them. No automatic deletion exists in code.
+- Terms use the in-app line "For learning, not medical decisions". The landing's "Decision support, not a diagnosis" is unchanged and still open.
 
 ## Open questions
 
+- App (assigned in docs/TASKS.md): join preview endpoint, `guardrailLabel` on AI messages, `PATCH /api/profile`, admin download URLs for documents and audio. Member rows show "Joined …" because clients can't read other users' specialty.
+
 - Real social profile URLs (`socialLinks` in `lib/content.ts`; the design uses each site's home page).
-- Clinical / Company / Terms / Security footer links still point at `#top` (no pages yet).
+- Clinical / Company footer links still point at `#top` (no pages yet). Privacy and Terms now link to their pages.
 - At launch: turn the `LaunchSoonButton`s back into store / web-app links (`launchCtas` in `lib/content.ts`).
+- Legal: registered entity and address (Google, Play and India's DPDP Act need them), plus a grievance-officer contact.
+- Legal: retention periods and the "promptly" deletion timeline for account data.
+- Legal: medical-device status. "Not a medical device" was removed until someone decides.
+- Legal: textbook excerpts and images are quoted in answers. Confirm the rights before launch.
+- Legal: counsel review of the liability cap and governing law (neither is written yet).
+- Landing claims with no code behind them: "On-device de-identification", "Every view logged", "Decision support, not a diagnosis".
+- Azure has `ENABLE_CASE_ANALYSIS` and `CASE_*` settings that no code reads. If case uploads return, the privacy policy needs updating.
+- Group rooms: the routes exist in code, but `GET /api/rooms` returns 404 in production. Confirm before describing them as live.
