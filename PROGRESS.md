@@ -132,7 +132,7 @@ Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `d
 - `/profile` (design "Account"): 76px avatar, name, email, app mode switch (→ /chat or /contribute), Your details (name, specialty, read-only email; Save in the top bar when dirty, static), Referrals on the design's dark card (link + Copy, signed up / got an answer), Verification card → /verify.
 - `/verify` (no design): apply form validated with the API's zod schema (details, two upload tiles, consent, error list), status views (pending timeline, needs info with reviewer note + Update, approved with Start contributing, rejected). Preview `?state=none|pending|needs_info|rejected`.
 - `/contribute`: tabs + case cards (design), gates for unverified / paused (preview `?state=unverified|paused`). `/contribute/new` and drafts / needs-changes in `ContributionEditor`: title + specialty, Write it (WritePanel with word count and save state) or Talk it through (RecordKey, timer to 10 min, Transcribing…, editable transcript, Record again), Save draft, Submit → CheckingScreen (3D logo; the design's "Structuring") → PiiDialog (flags with excerpts: Edit text / Submit anyway). Submitted / approved / rejected open in `ContributionView` with highlighted PII flags and the reviewer note.
-- `/sign-in` (no design, styled like join): terms checkbox, Continue with Google (real sign-in; simulated in UI preview), referral welcome when the cookie is set, back to `?next=`. `ReferralCapture` in the marketing layout stores `?ref=` in `neuraos_ref` for 30 days (invisible). Placeholder GoogleSignInButton removed.
+- `/sign-in` (no design, styled like join): terms checkbox, Continue with Google (real sign-in; simulated in UI preview), referral welcome when the cookie is set, back to `?next=`. The marketing layout no longer captures `?ref=` (see Decisions). Placeholder GoogleSignInButton removed.
 - Static stand-ins: `staticPiiCheck` (names / phones / ID numbers), sample transcript, local save / submit.
 - Tokens: `--radius-stop`, `--shadow-record-live`, `--gradient-record-halo`.
 
@@ -191,10 +191,11 @@ Source: Claude Design project "NeuraOS AI app mockups", saved as reference in `d
 1. Code is complete for the alpha (open items in `docs/TASKS.md` "Fixed after review"). Next, by phase: connect and test against the real GCP / Firebase project (rules, `seed:config`, indexes, `set-admin`), then the SPEC.md section 16 checklists with `AI_MODE=vertex`, fixing what they turn up.
 2. Dhruti: verify SPEC.md section 1 end to end, deploy per `docs/SETUP.md`, repeat the launch criteria on the live URL.
 3. Landing (still open): final responsive / a11y / reduced-motion pass.
-4. Legal pages, before Google Brand Verification: deploy them. The live `medeula.com/privacy` returns 404, and the live site runs an older Next 14.0.21 build, so check which repo and branch App Hosting builds. Verify medeula.com in Google Search Console, upload a 120×120 logo, and answer the open questions below.
+4. Legal pages: live at `medeula.com/privacy` and `/terms` (checked 27 Dec 2026). Still open before Google Brand Verification: verify medeula.com in Google Search Console, upload a 120×120 logo, and answer the open questions below.
 
 ## Decisions
 
+- Referral capture dropped: the marketing layout no longer stores `?ref=` (`ReferralCapture` and `saveReferralCode` removed). The sign-in welcome, onboarding referral counts, profile referral card and admin referral counts stay until the alpha app is retired. The card's `/?ref=` link no longer records referrals.
 - Limits for the launch test are sized to the $15/day cap (about 700 replies, 100–150 active testers a day); change them in `lib/limits.ts`.
 - Caps never delete silently: at 30 solo chats or 10 owned groups the client asks first, and only chats the user owns are deleted. Joined groups are refused at 15.
 - "Group" is `chats.isGroup` (set by convert); older chats fall back to more than one member or an invite (`lib/chats.ts`).
